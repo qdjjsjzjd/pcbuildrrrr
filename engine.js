@@ -1,21 +1,21 @@
 /* ===== ДВИЖОК ИГРЫ ===== */
 const SAVE_KEY = 'pc_builder_tycoon_v1';
 
-const SELLERS = ['ShenzhenTech_777', 'Дядя Ли Электроникс', 'TOP_PC_DEALS', 'Вася из Урумчи', 'MegaHardware Store', 'Lucky Panda Shop', 'Ali_Brother_CPU', 'Кот в мешке', 'NoName Official Store', 'Тётя Люба 🔥'];
+const SELLERS = ['ShenzhenTech_777', 'Дядя Ли Электроникс', 'TOP_PC_DEALS', 'Вася из Урумчи', 'MegaHardware Store', 'Lucky Panda Shop', 'Ali_Brother_CPU', 'Кот в мешке', 'NoName Official Store', 'Тётя Люба'];
 
 const SHOPS = [
-  { id: 'tm', name: 'ТехноМир', emoji: '🖥️', mult: 1.04, days: 1, desc: 'Надёжный магазин. Доставка на следующий день.' },
-  { id: 'mb', name: 'Мегабайт', emoji: '💾', mult: 0.98, days: 2, desc: 'Чуть дешевле, но везут 2 дня.' },
-  { id: 'es', name: 'ЭлектроСити', emoji: '⚡', mult: 1.12, days: 0, desc: 'Дорого, зато привозят сегодня же.' }
+  { id: 'tm', name: 'ТехноМир', mult: 1.04, days: 1, desc: 'Надёжный магазин. Доставка на следующий день.' },
+  { id: 'mb', name: 'Мегабайт', mult: 0.98, days: 2, desc: 'Чуть дешевле, но везут 2 дня.' },
+  { id: 'es', name: 'ЭлектроСити', mult: 1.12, days: 0, desc: 'Дорого, зато привозят сегодня же.' }
 ];
 
 const EVENT_TPL = [
-  { cat: 'gpu', mult: 1.3, days: 5, text: '🔥 Майнинг-бум: видеокарты подорожали на 30%' },
-  { cat: 'gpu', mult: 0.85, days: 4, text: '📉 Распродажа видеокарт: −15%' },
-  { cat: 'ram', mult: 1.25, days: 6, text: '📈 Дефицит памяти: оперативка +25%' },
-  { cat: 'storage', mult: 0.8, days: 4, text: '💿 Склады забиты SSD: накопители −20%' },
-  { cat: 'cpu', mult: 1.15, days: 5, text: '⚠️ Задержка поставок: процессоры +15%' },
-  { cat: 'psu', mult: 0.85, days: 4, text: '🔌 Распродажа блоков питания: −15%' }
+  { cat: 'gpu', mult: 1.3, days: 5, text: 'Майнинг-бум: видеокарты подорожали на 30%' },
+  { cat: 'gpu', mult: 0.85, days: 4, text: 'Распродажа видеокарт: −15%' },
+  { cat: 'ram', mult: 1.25, days: 6, text: 'Дефицит памяти: оперативка +25%' },
+  { cat: 'storage', mult: 0.8, days: 4, text: 'Склады забиты SSD: накопители −20%' },
+  { cat: 'cpu', mult: 1.15, days: 5, text: 'Задержка поставок: процессоры +15%' },
+  { cat: 'psu', mult: 0.85, days: 4, text: 'Распродажа блоков питания: −15%' }
 ];
 
 const TRAITS = {
@@ -25,12 +25,12 @@ const TRAITS = {
 };
 
 const QUESTIONS = [
-  { k: 'use', label: '🎯 Для чего ПК? Что запускать?' },
-  { k: 'wish', label: '🔧 Пожелания по железу?' },
-  { k: 'look', label: '🎨 Пожелания по корпусу и виду?' },
-  { k: 'raise', label: '💰 Можно увеличить бюджет?' },
-  { k: 'time', label: '⏰ К какому сроку нужно?' },
-  { k: 'periph', label: '🖱️ Монитор и мышка нужны?' }
+  { k: 'use', label: 'Для чего ПК? Что запускать?' },
+  { k: 'wish', label: 'Пожелания по железу?' },
+  { k: 'look', label: 'Пожелания по корпусу и виду?' },
+  { k: 'raise', label: 'Можно увеличить бюджет?' },
+  { k: 'time', label: 'К какому сроку нужно?' },
+  { k: 'periph', label: 'Монитор и мышка нужны?' }
 ];
 
 const SLOTS = [
@@ -65,14 +65,14 @@ const CPUS = byCat('cpu'), GPUS = byCat('gpu'), MOBOS = byCat('mobo'), RAMS = by
 
 function specLine(p) {
   switch (p.cat) {
-    case 'cpu': return `${p.socket} · ${p.cores} ядер · игры ${p.g} · работа ${p.mt} · ${p.tdp} Вт${p.igpu ? ' · есть встройка' : ''}`;
-    case 'gpu': return `${p.vram} ГБ · игры ${p.g} · ${p.watts} Вт`;
-    case 'mobo': return `${p.socket} · ${p.ram} · питание ${'★'.repeat(p.vrm)}${p.reg ? ' · ECC Reg ок' : ''}`;
-    case 'ram': return `${p.type} · ${p.gb} ГБ · ${p.kit === 2 ? 'двухканал' : 'одна планка'}${p.reg ? ' · ECC Reg' : ''}`;
-    case 'storage': return `${p.type} · ${fmtGb(p.gb)}`;
-    case 'psu': return `${p.watts} Вт · качество ${'★'.repeat(p.q)}`;
-    case 'case': return `обдув ${p.airflow}/3 · ${p.color === 'white' ? 'белый' : 'чёрный'}${p.silent ? ' · тихий' : ''}${p.rgb ? ' · RGB' : ''}`;
-    case 'cooler': return `отводит ${p.watts} Вт${p.silent ? ' · тихий' : ''}`;
+    case 'cpu': return `${p.socket}, ${p.cores} ядер, игры ${p.g}, работа ${p.mt}, ${p.tdp} Вт${p.igpu ? ', есть встройка' : ''}`;
+    case 'gpu': return `${p.vram} ГБ, игры ${p.g}, ${p.watts} Вт`;
+    case 'mobo': return `${p.socket}, ${p.ram}, питание ${'★'.repeat(p.vrm)}${p.reg ? ', ECC Reg ок' : ''}`;
+    case 'ram': return `${p.type}, ${p.gb} ГБ, ${p.kit === 2 ? 'двухканал' : 'одна планка'}${p.reg ? ', ECC Reg' : ''}`;
+    case 'storage': return `${p.type}, ${fmtGb(p.gb)}`;
+    case 'psu': return `${p.watts} Вт, качество ${'★'.repeat(p.q)}`;
+    case 'case': return `обдув ${p.airflow}/3, ${p.color === 'white' ? 'белый' : 'чёрный'}${p.silent ? ', тихий' : ''}${p.rgb ? ', RGB' : ''}`;
+    case 'cooler': return `отводит ${p.watts} Вт${p.silent ? ', тихий' : ''}`;
   }
   return '';
 }
@@ -261,7 +261,7 @@ function calcBuild(b, real) {
     R.fps[k] = Math.round(f);
   });
   if (single) R.warns.push('Одна планка памяти — одноканальный режим, игры теряют FPS');
-  R.broken.forEach(n => R.errors.push(`💀 ${n} — не работает`));
+  R.broken.forEach(n => R.errors.push(`${n} — не работает`));
   return R;
 }
 
@@ -492,7 +492,7 @@ function askQuestion(oid, k, noEcho) {
   const o = S.orders.find(x => x.id === oid);
   if (!o || !['offer', 'active'].includes(o.state)) return;
   const q = QUESTIONS.find(x => x.k === k);
-  if (!noEcho) say(o, 'me', q.label.replace(/^\S+\s/, ''));
+  if (!noEcho) say(o, 'me', q.label);
   if (o.asked[k] && k !== 'raise') { say(o, 'c', 'Я же уже отвечал(а) :)'); return; }
   o.asked[k] = true;
   if (k === 'use' || k === 'wish' || k === 'look') {
@@ -541,7 +541,7 @@ function sendText(oid, text) {
   else if (has(/срок|когда|успе/)) askQuestion(oid, 'time', true);
   else if (has(/монитор|мыш|клав/)) askQuestion(oid, 'periph', true);
   else if (has(/спасиб|ок\b|хорошо|понял/)) say(o, 'c', 'Отлично, жду!');
-  else say(o, 'c', pick(['Не совсем понял. Спроси проще 🙂', 'Хм… Можно подробнее?', 'Это ты к чему?']));
+  else say(o, 'c', pick(['Не совсем понял. Спроси проще', 'Хм… Можно подробнее?', 'Это ты к чему?']));
 }
 function acceptOrder(oid) {
   const o = S.orders.find(x => x.id === oid);
@@ -577,12 +577,12 @@ function chatAction(oid, idx, act) {
     S.money -= amt; S.rep += 1;
     say(o, 'me', `Верну ${money(amt)}, извини за неудобства.`);
     say(o, 'c', 'Спасибо, это честно. Буду советовать вас друзьям.');
-    return `Возврат клиенту ${money(amt)} · репутация +1`;
+    return `Возврат клиенту ${money(amt)}, репутация +1`;
   }
   S.rep = Math.max(0, S.rep - 4);
   say(o, 'me', 'Это не мой косяк, разбирайтесь сами.');
   say(o, 'c', 'Ну спасибо. Оставлю отзыв, и он не будет тёплым.');
-  return 'Клиент оставил плохой отзыв · репутация −4';
+  return 'Клиент оставил плохой отзыв, репутация −4';
 }
 
 /* ---------- инвентарь ---------- */
@@ -619,11 +619,11 @@ function shipOrder(oid) {
   const R = calcBuild(b, true);
   allInst(b).forEach(x => testItem(x.uid));
   if (R.missing.length) return { ok: false, stage: 'missing', lines: ['Не хватает: ' + R.missing.join(', ')] };
-  const fails = R.errors.map(e => '✖ ' + e);
+  const fails = R.errors.slice();
   o.reqs.forEach(r => {
     r.known = true;
     const c = checkReq(r, R);
-    if (!c.ok) fails.push('✖ ' + reqLabel(r) + ' — у тебя: ' + c.txt);
+    if (!c.ok) fails.push(reqLabel(r) + ' — у тебя: ' + c.txt);
   });
   if (fails.length) {
     o.attempts++;
@@ -651,7 +651,7 @@ function shipOrder(oid) {
   const rep = Math.max(2, Math.min(9, Math.round(2 + o.budget / 350 + (mult >= 1 ? 1 : 0))));
   S.rep += rep;
   o.state = 'done'; o.endDay = S.day;
-  say(o, 'c', mult >= 1 ? pick(['Всё работает идеально! Спасибо, 5 звёзд ⭐', 'Класс! Именно то, что хотел(а). Рекомендую!']) : pick(['В целом норм, но можно было и лучше.', 'Работает. Спасибо.']));
+  say(o, 'c', mult >= 1 ? pick(['Всё работает идеально! Спасибо, 5 звёзд', 'Класс! Именно то, что хотел(а). Рекомендую!']) : pick(['В целом норм, но можно было и лучше.', 'Работает. Спасибо.']));
   if (R.unstable.length && Math.random() < 0.6) {
     S.events.push({ day: S.day + rint(2, 4), type: 'complaint', oid, refund: Math.round(pay * 0.25) });
   }
@@ -664,7 +664,7 @@ function nextDay() {
   S.day++;
   S.pending = S.pending.filter(d => {
     d.left--;
-    if (d.left <= 0) { S.inv.push(d.item); out.push(`📦 Приехало: ${P[d.item.partId].name} (${d.from})`); return false; }
+    if (d.left <= 0) { S.inv.push(d.item); out.push(`Приехало: ${P[d.item.partId].name} (${d.from})`); return false; }
     return true;
   });
   S.market = S.market.filter(e => e.until >= S.day);
@@ -676,17 +676,17 @@ function nextDay() {
     if (o.state === 'offer' && S.day > o.expires) {
       o.state = 'expired'; o.endDay = S.day;
       say(o, 'sys', 'Клиент не дождался ответа и ушёл к конкурентам.');
-      out.push(`😕 ${o.client.name} ушёл — ты не ответил вовремя`);
+      out.push(`${o.client.name} ушёл — ты не ответил вовремя`);
     } else if (o.state === 'active') {
       o.left--;
       if (o.left < 0) {
         o.state = 'failed'; o.endDay = S.day; S.rep = Math.max(0, S.rep - 5); S.stats.failed++;
         delete S.builds[o.id];
         say(o, 'c', 'Срок вышел. Я нашёл другого сборщика. Разочарован(а).');
-        out.push(`⏰ Срок заказа «${o.title}» вышел! Репутация −5`);
+        out.push(`Срок заказа «${o.title}» вышел! Репутация −5`);
       } else if (o.left === 1) {
         say(o, 'c', 'Напоминаю: завтра последний день, жду ПК!');
-        out.push(`⏳ Завтра дедлайн: «${o.title}»`);
+        out.push(`Завтра дедлайн: «${o.title}»`);
       }
     }
   });
@@ -694,19 +694,19 @@ function nextDay() {
     if (S.day < ev.day) return true;
     const o = S.orders.find(x => x.id === ev.oid);
     if (o && ev.type === 'complaint') {
-      say(o, 'c', `ПК глючит! Зависает и вылетает. Верните часть денег (${money(ev.refund)}).`, { actions: [{ id: 'refund', label: `💸 Вернуть ${money(ev.refund)}` }, { id: 'refuse', label: '🙅 Не мои проблемы' }], refund: ev.refund });
-      out.push(`📩 Жалоба от ${o.client.name}`);
+      say(o, 'c', `ПК глючит! Зависает и вылетает. Верните часть денег (${money(ev.refund)}).`, { actions: [{ id: 'refund', label: `Вернуть ${money(ev.refund)}` }, { id: 'refuse', label: 'Не мои проблемы' }], refund: ev.refund });
+      out.push(`Жалоба от ${o.client.name}`);
     }
     return false;
   });
   const offers = S.orders.filter(o => o.state === 'offer').length;
   if (offers < 3 && Math.random() < 0.8) {
     const o = genOrder();
-    if (o) { addOrder(o); out.push(`📩 Новое сообщение от ${o.client.name}`); }
+    if (o) { addOrder(o); out.push(`Новое сообщение от ${o.client.name}`); }
   }
   if (offers < 2 && Math.random() < 0.4) {
     const o = genOrder();
-    if (o) { addOrder(o); out.push(`📩 Новое сообщение от ${o.client.name}`); }
+    if (o) { addOrder(o); out.push(`Новое сообщение от ${o.client.name}`); }
   }
   S.orders = S.orders.filter(o => !(['done', 'failed', 'declined', 'expired', 'cancelled'].includes(o.state) && S.day - (o.endDay || o.createdDay) > 12));
   return out;

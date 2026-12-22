@@ -1,13 +1,13 @@
 /* ===== КАТАЛОГ ДЕТАЛЕЙ ===== */
 const CATS = {
-  cpu: { name: 'Процессор', icon: '🧠' },
-  cooler: { name: 'Кулер', icon: '❄️' },
-  mobo: { name: 'Материнка', icon: '🔌' },
-  ram: { name: 'Память', icon: '🧩' },
-  gpu: { name: 'Видеокарта', icon: '🎮' },
-  storage: { name: 'Накопитель', icon: '💾' },
-  psu: { name: 'Блок питания', icon: '⚡' },
-  case: { name: 'Корпус', icon: '🖥️' }
+  cpu: { name: 'Процессор' },
+  cooler: { name: 'Кулер' },
+  mobo: { name: 'Материнка' },
+  ram: { name: 'Память' },
+  gpu: { name: 'Видеокарта' },
+  storage: { name: 'Накопитель' },
+  psu: { name: 'Блок питания' },
+  case: { name: 'Корпус' }
 };
 const CAT_ORDER = ['cpu', 'cooler', 'mobo', 'ram', 'gpu', 'storage', 'psu', 'case'];
 
