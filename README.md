@@ -6,7 +6,7 @@
 
 1. Создай репозиторий на github.com (кнопка **New**), например `pc-builder`, сделай его **Public**.
 2. Нажми **Add file → Upload files**, перетащи (или выбери) ВСЕ файлы из этой папки:
-   `index.html, style.css, data.js, engine.js, ui.js, manifest.webmanifest, sw.js, icon.svg, icon-192.png, icon-512.png, README.md`
+   `index.html, style.css, data.js, engine.js, art.js, ui.js, manifest.webmanifest, sw.js, icon.svg, icon-192.png, icon-512.png, README.md`
    и нажми **Commit changes**.
 3. Открой **Settings → Pages**. В **Source** выбери **Deploy from a branch**, ветка **main**, папка **/(root)**, **Save**.
 4. Через 1–2 минуты игра будет по адресу `https://ТВОЙ_НИК.github.io/pc-builder/`.

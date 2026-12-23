@@ -214,3 +214,14 @@ summary{cursor:pointer;color:var(--mut);min-height:28px;padding:4px 0}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
 }
+
+/* рисунки деталей */
+.pi{display:flex;gap:12px;align-items:flex-start}
+.pt{flex:1;min-width:0}
+.art{flex:none;width:64px;height:48px;fill:none;stroke:var(--mut);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.art .a{stroke:var(--acc);fill:none}
+.art .f{fill:var(--mut);stroke:none}
+.art .lt{fill:var(--line2)}
+.pickrow.dis .art{opacity:.5}
+.pcard.pdd .art{stroke:var(--dis)}
+@media(max-width:380px){.art{width:52px;height:39px}}
